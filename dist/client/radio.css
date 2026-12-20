@@ -1,0 +1,201 @@
+header,footer{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+header nav{gap:clamp(68px,9vw,168px)}
+header nav>*{font-size:clamp(15px,1.22vw,21px);font-weight:700}
+header .brand,footer b{justify-self:start}
+.end,footer a{justify-self:end}
+footer{font-size:clamp(16px,2.15vw,32px);font-weight:700;line-height:1.25;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+footer b,footer span,footer a{font:inherit;letter-spacing:-.025em;white-space:nowrap}
+#headsUp .nowTitle{cursor:auto;min-width:0;gap:12px;justify-content:start}
+#headsUp .nowTitle:hover{color:inherit}
+#headsUp .nowTitle .soundStatus{flex:none;font-weight:600}
+#headsUp .nowTitle>:is(.soundStatus,b,.artist,.place){font-size:inherit;line-height:1.35;margin:0;padding-block:0}
+#headsUp .nowTitle{align-items:center}
+#headsUp .meter{align-items:center;overflow:visible}
+#headsUp .meter i{flex:none}
+#headsUp .audioButton.toggle svg{transform:translateX(.5px)}
+#headsUp .nowTitle b{min-width:0}
+#headsUp .nowTitle .artist{font-weight:500}
+.audioButton{display:inline-grid;place-items:center;flex:none;width:32px;height:32px}
+.audioButton:hover{color:var(--ink)}
+.audioButton svg,#headsUp .audioButton svg{width:19px;height:19px}
+.audioButton.toggle{width:31px;height:31px;background:var(--red);border-radius:50%;color:white}
+.audioButton.toggle:hover{background:var(--ink)}
+.meter{display:flex;align-items:center;gap:3px;flex:none;height:24px}
+.meter i{width:3px;background:currentColor}
+.isPlaying .meter i{animation:beat .68s ease-in-out infinite alternate}
+.meter i:nth-child(2n){animation-delay:-.35s;animation-duration:.46s}
+.meter i:nth-child(3n){animation-delay:-.54s;animation-duration:.58s}
+@keyframes beat{0%{transform:scaleY(.22)}100%{transform:scaleY(1.05)}}
+@media(prefers-reduced-motion:reduce){.isPlaying .meter i{animation:none}}
+.split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,3.5vw,60px);align-items:stretch}
+.mapCol{width:100%;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-self:start;min-width:0;gap:12px}
+.map,#amCanvas{width:100%;height:auto;aspect-ratio:1}
+.editor .map{max-height:none}
+#atlas .point img{width:clamp(26px,2.65vw,42px)}
+#atlas .point.on img{width:clamp(34px,3.4vw,53px)}
+#atlas .plane:has(.point:nth-of-type(25)) .point:not(.on):not(:hover) img{width:clamp(20px,1.8vw,31px)}
+#atlas .point:active{transform:translate(-50%,-50%) scale(calc(1 / var(--zoom,1)))}
+#mapPlayer{margin-top:0;border-block:2px solid var(--red);padding:12px 0}
+.miniRow,.playInfo,.seekLine,.transport,.routeCaption,.rankTitle,.dirItem{display:flex;align-items:center;gap:12px}
+.miniRow img{width:52px}
+.miniName{min-width:0;flex:1}
+.miniName b,.miniName span,.dirItem small,.routeCaption b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.miniName b{font-size:19px;letter-spacing:-.03em}
+.miniName span{font-size:14px;color:var(--ink)}
+.transport{gap:8px}
+.seekLine{margin:7px 0;gap:10px}
+.seekLine small,.playInfo{font-size:13px;font-variant-numeric:tabular-nums}
+.playInfo{gap:16px}
+.playInfo span{margin-right:auto;color:var(--ink)}
+#seek{appearance:none;-webkit-appearance:none;height:22px;min-width:0;flex:1;padding:0;margin:0;cursor:pointer;border:none;background:linear-gradient(to right,var(--red) 0 var(--done,0%),#d1cfcd var(--done,0%) 100%) 0 50%/100% 3px no-repeat}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;background:var(--red);border-radius:50%}
+#seek::-moz-range-thumb{width:11px;height:11px;background:var(--red);border:none;border-radius:50%}
+#story{display:flex;flex-direction:column;min-height:0;position:relative}
+.dayStory,.directory{display:flex;flex-direction:column;flex:1;min-height:0}
+.dayStory h3{font-size:clamp(25px,2.5vw,42px)}
+.focusSong{grid-template-columns:clamp(60px,5.4vw,86px) minmax(0,1fr) auto}
+.focusSong .listenCover{position:relative;padding:0;align-self:center;aspect-ratio:1;width:100%}
+.listenCover svg{position:absolute;inset:auto 3px 3px auto;width:25px;height:25px;border-radius:50%;background:#fff;color:var(--red);padding:3px}
+.listenCover:hover svg{color:white;background:var(--red)}
+.cue{display:inline-block;margin-top:4px;font-variant-numeric:tabular-nums;font-size:14px;font-weight:600}
+.routeCaption,.dirHead{justify-content:space-between;margin:18px 0 8px;gap:6px}
+.routeCaption button{flex:none}
+.routeCaption b{font-size:clamp(17px,1.52vw,28px);letter-spacing:-.03em}
+.dayList,.directoryList{overflow:auto;height:0;min-height:0;flex:1 1 0px;max-height:none;scrollbar-width:thin;scrollbar-color:var(--red) transparent}
+.stopName{min-height:clamp(46px,3.95vw,63px)}
+.stopName.sounding em{background:var(--red);color:white;text-align:center}
+.dirItem{width:100%;border-bottom:1px solid var(--line);padding:9px 2px;color:var(--ink)}
+.dirItem img{width:38px}
+.dirItem span{font-size:16px;flex:none}
+.dirItem small{font-size:14px;margin-left:auto;font-weight:500}
+.dirItem:hover,.dirItem.chosen{color:var(--red)}
+.directory .actions{margin-bottom:14px}
+.directory .coverTitle h3{font-size:clamp(25px,2.7vw,45px)}
+.dayStory .actions{margin-top:16px}
+.rankTitle{align-items:baseline;justify-content:space-between;border-bottom:2px solid currentColor;padding-bottom:10px}
+.rankTitle h3{margin:0;font-size:clamp(22px,2.12vw,36px)}
+.rankTitle small{white-space:nowrap;font-size:13px}
+#presets{margin:0 0 22px}
+#presets button{display:grid;align-items:center;grid-template-columns:28px 50px minmax(0,1fr);gap:12px;width:100%;padding:13px 0;font-size:clamp(16px,1.32vw,23px);border-bottom:1px solid var(--line);letter-spacing:-.025em}
+#presets button:not(.active){opacity:1;color:var(--ink)}
+#presets button em{font-variant-numeric:tabular-nums;font-style:normal;color:var(--red)}
+#presets button:hover{color:var(--red)}
+#presets button.active:after{display:none}
+#presets button small{display:block;letter-spacing:0;font-size:13px;margin-top:4px;font-weight:500}
+.tripLayout{grid-template-columns:1fr 1.7fr}
+.cloudLayout{display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+.cloudLayout>div{min-width:0}
+.cloudWords,.placeWords{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:baseline;overflow:auto}
+.cloudWords{max-height:32vh}
+.placeWords{margin:12px 0;max-height:18vh}
+.wordPlace,.cloudWord{color:var(--ink);font-size:15px}
+.cloudWord{line-height:1.28;letter-spacing:-.04em}
+.cloudWord sup{font-size:12px;margin-left:4px}
+.cloudWord.sel,.cloudWord:hover,.wordPlace:hover{color:var(--red)}
+.cloudList{max-height:60vh;overflow:auto;margin-top:8px}
+.cloudList .songrow svg{width:18px}
+.cloudList .songrow em{font-size:14px}
+.cloudList .songrow b{font-size:16px}
+.cloudList .songrow small{font-size:14px}
+@media(max-width:980px){
+ header nav{gap:6vw}
+ .split{gap:24px;grid-template-columns:1fr 1fr}
+ .rankTitle{flex-wrap:wrap;gap:6px}
+ #presets button{grid-template-columns:23px 40px 1fr;gap:8px}
+ .dayStory .actions button{font-size:14px}
+ .playInfo{gap:10px}
+}
+@media(max-width:730px){
+ header{display:flex}
+ header nav{gap:clamp(15px,4.8vw,29px)}
+ header nav>*{font-size:14px}
+ header .end{display:none}
+ #headsUp .nowTitle{gap:7px;max-width:none}
+
+ #headsUp .nowTitle .artist{display:none}
+ #feature #headsUp .nowTitle{padding:0;flex:1;max-width:none}
+ #feature #headsUp>i{display:none}
+ #headsUp .meter{gap:2px}
+ .meter i{width:2px}
+ #headsUp .audioButton{width:26px;height:26px}
+ #headsUp .audioButton svg{width:16px}
+ #atlas .point img{width:24px}
+ .mapCol{gap:10px}
+ #story{display:block}
+ .dayList,.directoryList{flex:none;height:auto;max-height:330px;min-height:0}
+ #presets{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;margin-bottom:12px}
+ #presets button{display:grid;grid-template-columns:24px 1fr;gap:6px;font-size:15px}
+ #presets button img{display:none}
+ #presets button small,.rankTitle small{display:block}
+ .tripLayout .side .solid{order:0}
+ .tripLayout .side{gap:6px}
+ .cloudLayout{display:block}
+ .cloudWords{max-height:22vh}
+ .cloudList{max-height:36vh}
+ #cloudSongs{margin-top:20px}
+ footer{font-size:clamp(14px,3.6vw,16px);gap:6px}
+}
+@media(max-width:420px){
+ header nav{gap:4vw}
+ header nav>*{font-size:13px}
+ #headsUp .nowTitle .place{display:none}
+ #headsUp .nowTitle b{font-size:14px}
+ .playInfo{gap:9px}
+ .playInfo a,.playInfo button,.playInfo span{font-size:12px}
+ #presets{grid-template-columns:1fr}
+ #presets button{grid-template-columns:26px 42px 1fr}
+ #presets button img{display:block}
+}
+
+/* Only the left column determines the height. The right list owns its scroll. */
+@media(min-width:731px),(min-width:640px) and (orientation:landscape){
+ .split{display:grid}
+ #story>.dayStory,#story>.directory{position:absolute;inset:0;min-height:0;overflow:auto}
+ #story :is(.dayList,.directoryList){height:0;min-height:90px;max-height:none;flex:1 1 0px;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable}
+ #story :is(.dayStory,.directory)>:not(.dayList,.directoryList){flex-shrink:0}
+ #story .directory .coverTitle{grid-template-columns:clamp(68px,8vw,132px) minmax(0,1fr)}
+ .directory .dirHead{margin:6px 0 8px}
+}
+#story .directory .coverTitle h3{line-height:1.15}
+.directory .coverTitle>div{min-width:0}
+.directory .coverTitle b{overflow-wrap:anywhere}
+.dirHead{border-top:1px solid var(--red);padding-top:9px}
+.modeSwitch{display:flex;width:100%;align-items:center;gap:7px;min-height:32px;color:var(--red);line-height:1.25}
+.modeSwitch b{font-size:16px;margin-right:auto}.modeSwitch svg{width:16px;height:16px;flex:none}
+.modeSwitch:hover{color:var(--ink)}
+.directoryList{overscroll-behavior:contain}
+.directory.open .directoryList{display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.directory.open .dirItem{display:grid;grid-template-columns:clamp(35px,3.5vw,54px) minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:1px 9px;text-align:left;padding:9px 1px;min-width:0}
+.directory.open .dirItem img{grid-row:1/3;width:100%}
+.directory.open .dirItem span,.directory.open .dirItem small{margin:0;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.directory.open .dirItem span{font-size:15px;align-self:end}
+.directory.open .dirItem small{font-size:13px;align-self:start}
+.directory.open .dirItem.chosen img{outline:2px solid var(--red);outline-offset:-2px}
+#story .directory.open .coverTitle{grid-template-columns:54px minmax(0,1fr);gap:12px}
+.directory.open .coverTitle>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center}
+#story .directory.open .coverTitle h3{grid-area:1/1;margin:0;font-size:20px}
+.directory.open .coverTitle small{grid-area:1/2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.directory.open .coverTitle b{grid-column:1/3;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.directory.open .actions{margin:10px 0}
+.directory.open .storytext{display:none}
+#story .dirItem:focus-visible{outline-offset:-3px}
+@media(min-width:1240px){.directory.open .directoryList{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px}}
+@media(min-width:640px) and (max-width:870px){
+ .split{gap:20px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .directory .actions>*{padding:7px 8px}
+ .directory .actions{margin:10px 0}
+ #story .storytext{font-size:14px;margin:10px 0}
+ .dayStory .tabs button{font-size:13px}
+ .dayStory h3{font-size:23px}
+ .dayStory .focusSong{padding:9px 0}
+ .routeCaption{margin:13px 0 6px}
+ .dayStory .actions{margin-top:10px}
+ .dayStory .dayStats{margin:7px 0 10px}
+ .dayStory .stopName{gap:7px}
+ .directory.open .dirItem span{font-size:14px}
+}
+@media(max-width:639px),(max-width:730px) and (orientation:portrait){
+ .directory.open .directoryList{max-height:65dvh}
+ .directory.open .dirItem{gap:0 6px}
+ .directory .dirHead{margin-top:12px}
+}

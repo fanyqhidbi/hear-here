@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#efefed"><title>声于此处 — HEAR HERE 北京音乐地图</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="daily.css"><link rel="stylesheet" href="radio.css"><link rel="stylesheet" href="planner.css"><link rel="stylesheet" href="screens.css"></head>
+<body data-page="home">
+<header id="appBar" hidden><a class="brand" href="#home" aria-label="声于此处，返回开屏"><svg viewBox="0 0 48 38" aria-hidden="true"><path fill="currentColor" d="M0 0H7V38H0ZM10 0H14V38H10ZM17 0H22V16H26V0H31V38H26V21H22V38H17ZM34 0H38V38H34ZM41 0H48V38H41Z"/></svg>声于此处</a>
+<nav id="tabBar" aria-label="主导航"><a href="#explore"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 5l6-3 8 3 6-3v17l-6 3-8-3-6 3zM8 2v17m8-14v17"/></svg>探索地图</a><a href="#trips"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 1 0 0 6zm12 12a3 3 0 1 0 0-6 3 3 0 1 0 0 6zM9 6h8a3 3 0 0 1 0 6H7a3 3 0 1 0 0 6h8"/></svg>我的行程</a><a href="#collection"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21 3.8 13C-1 8 3 1 9 4l3 2.3L15 4c6-3 10 4 5.2 9Z"/></svg>我的收藏</a></nav>
+<div class="quick"><a id="dailyLink" href="#daily">每日推荐</a><button id="newTrip" aria-label="新建行程" title="新建行程">＋</button></div></header>
+<main>
+<section id="home" class="intro screen" aria-label="声于此处">
+<div class="launchBar"><span class="brand"><svg viewBox="0 0 48 38" aria-hidden="true"><path fill="currentColor" d="M0 0H7V38H0ZM10 0H14V38H10ZM17 0H22V16H26V0H31V38H26V21H22V38H17ZM34 0H38V38H34ZM41 0H48V38H41Z"/></svg>声于此处</span><a href="#daily"><span id="pile" aria-hidden="true"></span>每日推荐 <svg class="northEast" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 28 28 4M4 4h24v24" stroke="currentColor" stroke-width="3.2"/></svg></a></div>
+<div class="launchCenter">
+<h1 aria-label="HEAR HERE"><svg class="leftWord" viewBox="0 0 380 207" aria-hidden="true"><defs>
+<path id="H" d="M0 0H22V91H65V0H87V207H65V113H22V207H0Z"/>
+<path id="E" d="M0 0H83V21H22V90H75V111H22V186H83V207H0Z"/>
+<path id="A" fill-rule="evenodd" d="M0 207L29 0H63L93 207H70L64 158H28L22 207ZM31 137H61L46 22Z"/>
+<path id="R" fill-rule="evenodd" d="M0 0H48Q86 0 86 38V72Q86 96 67 102Q86 108 86 132V182Q86 199 90 207H67Q64 202 64 184V133Q64 113 45 113H22V207H0ZM22 21V92H45Q64 92 64 72V41Q64 21 45 21Z"/></defs><g fill="currentColor"><use href="#H"/><use href="#E" x="98"/><use href="#A" x="187"/><use href="#R" x="290"/></g></svg>
+<button id="vinylPlay" type="button" aria-label="播放闹海"><span class="launchDisc"><span class="labelPhoto"></span></span><span id="recordIcon"></span></button>
+<svg class="rightWord" viewBox="0 0 377 207" aria-hidden="true"><g fill="currentColor"><use href="#H"/><use href="#E" x="98"/><use href="#R" x="192"/><use href="#E" x="294"/></g></svg></h1>
+<div class="coverCredit"><button id="coverPlay">闹海 <span>／ 哪吒乐队</span></button><i></i><a href="#baita"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>北海白塔 <svg class="northEast" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 28 28 4M4 4h24v24" stroke="currentColor" stroke-width="3.2"/></svg></a></div>
+</div>
+<nav class="launchLinks" aria-label="进入应用"><a href="#explore"><small>01</small><b>探索地图</b><svg class="northEast" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 28 28 4M4 4h24v24" stroke="currentColor" stroke-width="3.2"/></svg></a><a href="#trips"><small>02</small><b>我的行程</b><svg class="northEast" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 28 28 4M4 4h24v24" stroke="currentColor" stroke-width="3.2"/></svg></a><a href="#collection"><small>03</small><b>我的收藏</b><svg class="northEast" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 28 28 4M4 4h24v24" stroke="currentColor" stroke-width="3.2"/></svg></a></nav></section>
+<section id="daily" class="screen" hidden>
+<div class="dailyTitle"><h2>每日推荐</h2><time id="edition"></time><i></i><button hidden id="undoMix" data-go="undoMix" class="link">撤销</button><button data-go="mix" class="mix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 5v6h-6M4 19v-6h6M20 11A8.2 8.2 0 0 0 5 7m-1 6a8.2 8.2 0 0 0 15 4"/></svg>换一批</button><button id="viewDay" data-go="viewDay" class="solid">查看路线</button></div>
+<div class="dailyLead"><div id="dailyArt" role="group" aria-label="推荐唱片，悬停后方封面、左右滑动或使用方向键切换"></div><div class="dailyInfo"><div id="dailyMeta"></div><h3 id="dailyName"></h3><p id="dailyStops"></p><button id="listenEdition" class="solid" data-go="listenEdition">播放全部</button></div></div>
+<div id="rack"></div></section>
+<section id="explore" class="screen" hidden><h2>探索地图<i></i><span>01</span></h2>
+<div class="bar"><div class="tabs" id="filters"></div><div class="atlasTools"><button id="inbox" class="link" hidden>地点审核</button><button id="addMusicPin" class="solid">＋ 添加音乐地点</button><button class="link" data-go="wordCloud">歌词词云</button><button class="solid" id="amConnect">连接高德</button></div></div>
+<div class="split"><div class="mapCol"><div id="atlas"></div><div id="amLive" hidden><div id="amCanvas"></div><div class="amTools"><button class="solid" id="amPlan">规划当前行程</button><button id="amLocate">定位</button><button id="amReset">查看全图</button><button id="amOff">高德设置</button></div><p role="status" class="sub" id="amStatus"></p></div><div id="mapPlayer"></div></div><div id="story"></div></div></section>
+<section id="trips" class="screen" hidden><h2>我的行程<i></i><span>02</span></h2>
+<form id="planner" autocomplete="off">
+<div class="planFields">
+<div class="planField"><div><label for="origin">从哪里出发</label><button type="button" id="locateStart" class="link">用我的位置</button></div><input id="origin" list="localPins" maxlength="60" placeholder="输入起点" required></div>
+<button type="button" id="swapTrip" aria-label="交换起点和目的地">⇄</button>
+<div class="planField"><div><label for="destination">想去哪儿</label><button type="button" id="pinEnd" class="link">地图选点</button></div><input id="destination" list="localPins" maxlength="60" placeholder="输入目的地，例如鼓楼" required></div>
+<div id="planMode" class="tabs" aria-label="出行方式"></div>
+<button id="suggest" class="solid" type="submit">推荐路线</button>
+</div>
+<datalist id="localPins"></datalist>
+<div class="planTools">
+<button type="button" id="pasteTrip" class="link">导入我的路线</button>
+<a class="link" id="chartTab" href="#ranking">每日路线排行</a>
+<button type="button" data-go="new" class="link">自由绘制</button>
+</div><div id="planNote" role="status"></div>
+</form>
+<div id="tripRoad" role="status"></div><div id="draft"></div></section>
+<section id="ranking" class="screen" hidden><h2>每日路线排行<i></i><a class="link" href="#trips">返回我的行程</a></h2>
+<div id="presets"></div></section>
+<section id="collection" class="screen" hidden><h2>我的收藏<i></i><span>03</span></h2><div class="tabs" id="categories"></div><div id="shelf"></div></section>
+<aside id="feature" hidden aria-label="迷你播放器"><div class="meta" id="headsUp"></div></aside>
+</main><dialog id="panel"><div id="sheet"></div></dialog><div id="toast" role="status"></div><script src="catalog.js"></script><input id="trackFile" type="file" hidden accept="audio/*"><script src="landmarks.js"></script><script src="app.js"></script><script src="amap.js"></script><script src="planner.js"></script><script src="screens.js"></script><script src="contribute.js"></script></body></html>

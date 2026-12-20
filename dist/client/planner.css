@@ -1,0 +1,65 @@
+.cueLinks,.planTools,.planField>div,.optionMeta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cueLinks{font-weight:650;font-size:13px;margin:12px 0 0;gap:6px 14px}
+.cueLinks button{font-size:14px;font-variant-numeric:tabular-nums}
+#planner{border-bottom:2px solid var(--red);margin:0 0 28px;padding-bottom:15px}
+.planFields{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto auto;align-items:end;gap:14px}
+.planField>div{justify-content:space-between;gap:4px;font-weight:700;margin-bottom:7px;font-size:15px}
+.planField input{font-size:16px;font-weight:600;min-width:0;text-overflow:ellipsis}
+#planner input,#swapTrip,#suggest,#planMode button{height:46px}
+#swapTrip{font-size:25px;line-height:1}
+#planMode{gap:0;flex-wrap:nowrap}
+#planMode button{border:1px solid var(--red);padding:0 16px;white-space:nowrap}
+#planMode button+button{border-left:0}
+#suggest{padding-inline:26px;font-size:16px}
+.planTools{margin-top:10px;gap:6px 20px}
+#planNote,.planField .link,.planTools .link{font-size:13px}
+#planNote{color:var(--ink)}
+#planNote.error{color:var(--red);font-weight:bold}
+#planNote button{margin-left:8px}
+.routeChoices{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(16px,2.6vw,40px)}
+.routeChoices>*{min-width:0}
+.optionMeta{justify-content:space-between;margin:0 0 10px;gap:6px}
+.optionMeta b{font-size:clamp(17px,2vw,24px);line-height:1.2}
+.optionMeta small{color:var(--ink);font-size:14px}
+.routeOption{display:block;width:100%;padding:15px 0;text-align:left;border-top:1px solid var(--line);color:var(--ink)}
+.routeOption[aria-pressed=true]{border-top:3px solid var(--red);color:var(--red);padding-top:13px}
+.routeOption:hover{color:var(--red)}
+.routeOption .via{display:block;line-height:1.75;font-size:15px;overflow-wrap:anywhere}
+#previewPath .point.route{pointer-events:none}
+#previewPath .point.route:first-of-type,#previewPath .point.route:last-of-type{background:var(--ink)}
+#previewSongs{max-height:200px;overflow:auto;scrollbar-width:thin}
+#previewSongs>div{display:grid;grid-template-columns:24px 32px 1fr;align-items:center;gap:10px;font-size:14px;padding:6px 0}
+#previewSongs b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#previewSongs small{color:var(--ink);margin-left:10px}
+#previewSongs img{width:32px}
+#pasteNames{font:inherit;width:100%;min-height:110px;padding:12px;border:1px solid var(--red);color:var(--ink);background:none;resize:vertical}
+#sheet:has(#pasteNames),#sheet:has(#pinMap),#sheet:has(#poiResults){max-width:620px;margin:auto}
+dialog:has(#pasteNames),dialog:has(#pinMap),dialog:has(#poiResults){max-width:min(620px,96vw)}
+#pinMap{width:min(100%,52vh);margin:auto;cursor:crosshair}
+#poiResults button{display:grid;text-align:left;padding:12px 0;border-bottom:1px solid var(--line);width:100%;gap:4px}
+#poiResults small{color:var(--ink)}
+@media(max-width:940px){
+ .planFields{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:12px 8px}
+ #planMode{grid-column:1/3;justify-content:start}
+ #planMode button{flex:auto}
+ #suggest{padding-inline:8px}
+}
+@media(max-width:680px){
+ .routeChoices{grid-template-columns:1fr;gap:10px}
+ #previewPath{max-width:min(100%,32vh);margin:auto}
+ .routeChoices .sub{font-size:12px;margin-bottom:0}
+ .routeOption{padding:10px 0}
+ .routeOption[aria-pressed=true]{padding-top:8px}
+ #previewSongs{max-height:126px}
+ #planMode button{padding:0 9px}
+ .planField>div{font-size:13px}
+ .planField .link{font-size:12px}
+}
+@media(max-width:510px){
+ .planFields{grid-template-columns:minmax(0,1fr) 42px}
+ .planField{grid-column:1}
+ #swapTrip{grid-column:2;grid-row:1/3;align-self:center;transform:rotate(90deg);justify-self:center;width:42px}
+ .planField>div{font-size:15px}
+ #planMode{grid-row:3;grid-column:1/3;width:55%}
+ #suggest{grid-row:3;grid-column:1/3;justify-self:end;width:42%;min-width:0}
+}
